@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chat palette (dark) -->
+    <color name="chat_primary">#FF00A884</color>
+    <color name="chat_on_primary">#FF0B141A</color>
+    <color name="chat_primary_container">#FF005C4B</color>
+    <color name="chat_on_primary_container">#FFE9EDEF</color>
+    <color name="chat_secondary">#FF25D366</color>
+    <color name="chat_on_secondary">#FF0B141A</color>
+    <color name="chat_secondary_container">#FF103529</color>
+    <color name="chat_on_secondary_container">#FFD9FDD3</color>
+    <color name="chat_surface">#FF111B21</color>
+    <color name="chat_on_surface">#FFE9EDEF</color>
+    <color name="chat_surface_variant">#FF202C33</color>
+    <color name="chat_on_surface_variant">#FF8696A0</color>
+    <color name="chat_outline">#FF374248</color>
+
+    <!-- Extra colors for the chat screens -->
+    <color name="chat_toolbar">#FF202C33</color>
+    <color name="chat_on_toolbar">#FFE9EDEF</color>
+    <color name="chat_wallpaper">#FF0B141A</color>
+    <color name="chat_bubble_sent">#FF005C4B</color>
+    <color name="chat_bubble_received">#FF202C33</color>
+    <color name="chat_on_bubble">#FFE9EDEF</color>
+</resources>

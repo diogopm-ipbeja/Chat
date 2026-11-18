@@ -1,0 +1,13 @@
+<resources>
+    <!-- Default texts (English).
+         Every string added here must also be added to values-pt-rPT/strings.xml (Portuguese). -->
+    <string name="app_name">Chat</string>
+    <string name="chat_list_title">WhatsChat</string>
+    <string name="avatar_description">Contact picture</string>
+    <string name="create_contact_title">New contact</string>
+
+    <!-- Placeholders: instructions shown on each screen. Delete them when the screen is done. -->
+    <string name="placeholder_chat_list">TODO – Chat list\n\n• Create the data layer: entities, DAOs and Room database\n• Add a RecyclerView with item_chat.xml, a ViewHolder and an Adapter\n• Load the chats from the database\n• Tap a chat → open ChatFragment with the contact id\n• Button + → open CreateContactFragment\n\nDelete this text when done.</string>
+    <string name="placeholder_chat">TODO – Chat\n\n• Receive the contact id (navigation argument)\n• Fetch the contact and show its name and picture in the toolbar\n• Add a RecyclerView for the messages (sent / received bubbles)\n• Add a text field and a send button at the bottom\n\nDelete this text when done.</string>
+    <string name="placeholder_create_contact">TODO – New contact\n\n• Add the input fields (name, …)\n• Add a save button\n• Validate the name and save the contact in the database\n• Go back to the chat list\n\nDelete this text when done.</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Chat palette (light): green and white, like a typical messaging app -->
+    <color name="chat_primary">#FF008069</color>
+    <color name="chat_on_primary">#FFFFFFFF</color>
+    <color name="chat_primary_container">#FFD9FDD3</color>
+    <color name="chat_on_primary_container">#FF002019</color>
+    <color name="chat_secondary">#FF25D366</color>
+    <color name="chat_on_secondary">#FF00210E</color>
+    <color name="chat_secondary_container">#FFE7FCE3</color>
+    <color name="chat_on_secondary_container">#FF0B2E16</color>
+    <color name="chat_surface">#FFFFFFFF</color>
+    <color name="chat_on_surface">#FF111B21</color>
+    <color name="chat_surface_variant">#FFF0F2F5</color>
+    <color name="chat_on_surface_variant">#FF667781</color>
+    <color name="chat_outline">#FFD1D7DB</color>
+
+    <!-- Extra colors for the chat screens -->
+    <color name="chat_toolbar">#FF008069</color>
+    <color name="chat_on_toolbar">#FFFFFFFF</color>
+    <color name="chat_wallpaper">#FFEFEAE2</color>
+    <!-- message bubbles: sent by me / received from others -->
+    <color name="chat_bubble_sent">#FFD9FDD3</color>
+    <color name="chat_bubble_received">#FFFFFFFF</color>
+    <color name="chat_on_bubble">#FF111B21</color>
+</resources>
