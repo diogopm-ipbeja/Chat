@@ -6,11 +6,10 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.ui.setupWithNavController
 import pt.ipbeja.chat.R
-import pt.ipbeja.chat.data.db.ChatDatabase
-import pt.ipbeja.chat.data.entities.Contact
 import pt.ipbeja.chat.databinding.FragmentCreateContactBinding
 
 class CreateContactFragment : Fragment() {
@@ -18,7 +17,7 @@ class CreateContactFragment : Fragment() {
     private var _binding: FragmentCreateContactBinding? = null
     private val binding get() = _binding!!
 
-    private val contactDao by lazy { ChatDatabase.getInstance(requireContext()).contactDao() }
+    private val viewModel: CreateContactViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -46,17 +45,15 @@ class CreateContactFragment : Fragment() {
     }
 
     private fun save() {
-        val name = binding.nameInput.text?.toString()?.trim().orEmpty()
-        val phone = binding.phoneInput.text?.toString()?.trim().orEmpty()
+        val name = binding.nameInput.text?.toString().orEmpty()
+        val phone = binding.phoneInput.text?.toString().orEmpty()
 
-        if (name.isEmpty()) {
+        if (viewModel.save(name, phone)) {
+            findNavController().popBackStack()
+        } else {
             binding.nameLayout.error = getString(R.string.error_name_required)
             binding.nameInput.requestFocus()
-            return
         }
-
-        contactDao.insert(Contact(name = name, phone = phone.ifEmpty { null }))
-        findNavController().popBackStack()
     }
 
     override fun onDestroyView() {

@@ -1,5 +1,6 @@
 package pt.ipbeja.chat.ui.chat
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -13,20 +14,12 @@ import pt.ipbeja.chat.ui.formatTime
 /**
  * Two view types: messages I sent (bubble on the right) and messages I received (on the left).
  *
- * Receives the messages already loaded from the database. No notify call is needed for them:
- * the adapter is attached to the RecyclerView after it has its data, and the RecyclerView
- * reads getItemCount() when it first draws.
- *
  * PT: Dois tipos de view: mensagens que enviei (balão à direita) e mensagens que recebi
  * (à esquerda).
- *
- * Recebe as mensagens já carregadas da base de dados. Não é preciso notify para elas:
- * o adapter é ligado à RecyclerView depois de ter os dados, e a RecyclerView lê
- * getItemCount() quando desenha pela primeira vez.
  */
-class MessageAdapter(
-    private val messages: MutableList<Message>
-) : RecyclerView.Adapter<MessageAdapter.MessageViewHolder>() {
+class MessageAdapter : RecyclerView.Adapter<MessageAdapter.MessageViewHolder>() {
+
+    private var messages: MutableList<Message> = mutableListOf()
 
     class MessageViewHolder(
         root: View,
@@ -41,26 +34,25 @@ class MessageAdapter(
     }
 
     /**
+     * Replaces the whole list and redraws it (when the screen opens).
+     * toMutableList(): the adapter keeps its own copy, so addMessage doesn't change the caller's list.
+     * PT: Substitui a lista inteira e volta a desenhá-la (quando o ecrã abre).
+     * toMutableList(): o adapter fica com a sua própria cópia, por isso o addMessage não altera
+     * a lista de quem chamou.
+     */
+    @SuppressLint("NotifyDataSetChanged")
+    fun setMessages(messages: List<Message>) {
+        this.messages = messages.toMutableList()
+        notifyDataSetChanged()
+    }
+
+    /**
      * Adds one new message at the end (after it was sent). Only that row is drawn.
      * PT: Adiciona uma mensagem nova no fim (depois de enviada). Só essa linha é desenhada.
      */
     fun addMessage(message: Message) {
         messages.add(message)
         notifyItemInserted(messages.lastIndex)
-    }
-
-    /**
-     * Replaces the list with the messages loaded from the database (first load).
-     * clear() first: if the view is created again, addAll alone would duplicate everything.
-     * No notify: this is called before the adapter is attached to the RecyclerView.
-     *
-     * PT: Substitui a lista pelas mensagens carregadas da base de dados (primeira carga).
-     * clear() primeiro: se a view for criada outra vez, só o addAll duplicaria tudo.
-     * Sem notify: isto é chamado antes de o adapter ser ligado à RecyclerView.
-     */
-    fun setMessages(newMessages: List<Message>) {
-        messages.clear()
-        messages.addAll(newMessages)
     }
 
     override fun getItemViewType(position: Int): Int {

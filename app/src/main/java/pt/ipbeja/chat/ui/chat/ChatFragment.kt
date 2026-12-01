@@ -5,25 +5,19 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import androidx.navigation.fragment.navArgs
 import androidx.navigation.ui.setupWithNavController
-import pt.ipbeja.chat.data.db.ChatDatabase
-import pt.ipbeja.chat.data.entities.Message
 import pt.ipbeja.chat.databinding.FragmentChatBinding
-import kotlin.random.Random
 
 class ChatFragment : Fragment() {
 
     private var _binding: FragmentChatBinding? = null
     private val binding get() = _binding!!
 
-    private val args by navArgs<ChatFragmentArgs>()
+    private val viewModel: ChatViewModel by viewModels()
 
-    private val contactDao by lazy { ChatDatabase.getInstance(requireContext()).contactDao() }
-    private val messageDao by lazy { ChatDatabase.getInstance(requireContext()).messageDao() }
-
-    private val adapter = MessageAdapter(mutableListOf())
+    private val adapter = MessageAdapter()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -45,34 +39,27 @@ class ChatFragment : Fragment() {
         // a ser o título da toolbar, por cima do nome do contacto.
         binding.toolbar.setupWithNavController(findNavController())
 
-        val contact = contactDao.getById(args.contactId)
-        binding.contactName.text = contact.name
-
-        // Fill the adapter BEFORE attaching it: the RecyclerView reads the data when it
-        // first draws, so no notify is needed.
-        // PT: Preencher o adapter ANTES de o ligar: a RecyclerView lê os dados quando
-        // desenha pela primeira vez, por isso não é preciso notify.
-        adapter.setMessages(messageDao.getByContact(args.contactId))
         binding.messagesRecyclerView.adapter = adapter
+
+        binding.contactName.text = viewModel.contact.name
+
+        // The ViewModel already has the messages: after a rotation they are not loaded again.
+        // PT: O ViewModel já tem as mensagens: depois de uma rotação não são carregadas outra vez.
+        adapter.setMessages(viewModel.messages)
+        binding.messagesRecyclerView.scrollToPosition(adapter.itemCount - 1)
 
         binding.sendButton.setOnClickListener { sendMessage() }
     }
 
     private fun sendMessage() {
-        val text = binding.messageInput.text?.toString()?.trim().orEmpty()
-        if (text.isEmpty()) return
+        val message = viewModel.sendMessage(binding.messageInput.text?.toString().orEmpty())
+            ?: return
 
         binding.messageInput.text?.clear()
 
-
-        val sentByMe = Random.nextBoolean()
-
-        val message = Message(contactId = args.contactId, text = text, sentByMe = sentByMe)
-        val id = messageDao.insert(message)
-
-        val updatedMessage = message.copy(id = id)
-
-        adapter.addMessage(updatedMessage)
+        // Nothing tells the screen the data changed, so we add the new message ourselves.
+        // PT: Nada avisa o ecrã de que os dados mudaram, por isso adicionamos nós a mensagem nova.
+        adapter.addMessage(message)
         binding.messagesRecyclerView.scrollToPosition(adapter.itemCount - 1)
     }
 

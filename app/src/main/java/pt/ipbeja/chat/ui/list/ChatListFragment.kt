@@ -5,8 +5,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import pt.ipbeja.chat.data.db.ChatDatabase
 import pt.ipbeja.chat.databinding.FragmentChatListBinding
 
 class ChatListFragment : Fragment() {
@@ -14,7 +14,7 @@ class ChatListFragment : Fragment() {
     private var _binding: FragmentChatListBinding? = null
     private val binding get() = _binding!!
 
-    private val contactDao by lazy { ChatDatabase.getInstance(requireContext()).contactDao() }
+    private val viewModel: ChatListViewModel by viewModels()
 
     private val adapter = ChatAdapter { contact ->
         findNavController().navigate(
@@ -40,7 +40,7 @@ class ChatListFragment : Fragment() {
         // so this also picks up new contacts
         // PT: a view é criada outra vez ao voltar dos outros ecrãs,
         // por isso isto também apanha contactos novos
-        adapter.setData(contactDao.getAll())
+        adapter.setData(viewModel.getContacts())
 
         binding.createContactButton.setOnClickListener {
             findNavController().navigate(
