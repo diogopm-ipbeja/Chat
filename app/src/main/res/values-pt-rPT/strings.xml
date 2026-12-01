@@ -1,12 +1,23 @@
 <resources>
     <!-- Portuguese (Portugal) texts. Used when the phone's language is Português (Portugal).
-         Same names as in values/strings.xml, only the text changes. -->
+         Same names as in values/strings.xml, only the text changes.
+         PT: Textos em português (Portugal). Usados quando a língua do telemóvel é Português (Portugal).
+         Os mesmos nomes que em values/strings.xml, só o texto muda. -->
     <string name="app_name">Chat</string>
     <string name="chat_list_title">WhatsChat</string>
     <string name="avatar_description">Fotografia do contacto</string>
     <string name="create_contact_title">Novo contacto</string>
 
-    <string name="placeholder_chat_list">TODO – Lista de conversas\n\n• Criar a camada de dados: entidades, DAOs e base de dados Room\n• Adicionar uma RecyclerView com item_chat.xml, um ViewHolder e um Adapter\n• Carregar as conversas da base de dados\n• Tocar numa conversa → abrir o ChatFragment com o id do contacto\n• Botão + → abrir o CreateContactFragment\n\nApagar este texto no fim.</string>
-    <string name="placeholder_chat">TODO – Conversa\n\n• Receber o id do contacto (argumento de navegação)\n• Obter o contacto e mostrar o nome e a fotografia na toolbar\n• Adicionar uma RecyclerView para as mensagens (balões enviadas / recebidas)\n• Adicionar um campo de texto e um botão de enviar em baixo\n\nApagar este texto no fim.</string>
-    <string name="placeholder_create_contact">TODO – Novo contacto\n\n• Adicionar os campos (nome, …)\n• Adicionar um botão de guardar\n• Validar o nome e guardar o contacto na base de dados\n• Voltar à lista de conversas\n\nApagar este texto no fim.</string>
+    <!-- Lista de conversas -->
+    <string name="last_message_placeholder">Mostrar aqui a última mensagem</string>
+
+    <!-- Conversa -->
+    <string name="message_hint">Mensagem</string>
+    <string name="send_description">Enviar</string>
+
+    <!-- Novo contacto -->
+    <string name="contact_name_hint">Nome</string>
+    <string name="contact_phone_hint">Telefone (opcional)</string>
+    <string name="save">Guardar</string>
+    <string name="error_name_required">O nome é obrigatório</string>
 </resources>

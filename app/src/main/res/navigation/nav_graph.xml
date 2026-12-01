@@ -8,6 +8,30 @@
     <fragment
         android:id="@+id/chatListFragment"
         android:name="pt.ipbeja.chat.ui.list.ChatListFragment"
-        android:label="fragment_chat_list"
-        tools:layout="@layout/fragment_chat_list" />
+        android:label="@string/chat_list_title"
+        tools:layout="@layout/fragment_chat_list">
+        <action
+            android:id="@+id/action_chatListFragment_to_createContactFragment"
+            app:destination="@id/createContactFragment" />
+        <action
+            android:id="@+id/action_chatListFragment_to_chatFragment"
+            app:destination="@id/chatFragment" />
+    </fragment>
+
+    <!-- no android:label: the toolbar shows the contact's name instead
+         PT: sem android:label: a toolbar mostra antes o nome do contacto -->
+    <fragment
+        android:id="@+id/chatFragment"
+        android:name="pt.ipbeja.chat.ui.chat.ChatFragment"
+        tools:layout="@layout/fragment_chat">
+        <argument
+            android:name="contactId"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/createContactFragment"
+        android:name="pt.ipbeja.chat.ui.contact.CreateContactFragment"
+        android:label="@string/create_contact_title"
+        tools:layout="@layout/fragment_create_contact" />
 </navigation>
