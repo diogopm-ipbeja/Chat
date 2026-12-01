@@ -7,7 +7,8 @@ import pt.ipbeja.chat.data.entities.Contact
 
 class CreateContactViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val contactDao = ChatDatabase.getInstance(application).contactDao()
+    private val database = ChatDatabase.getInstance(application)
+    private val contactDao = database.contactDao()
 
     /**
      * Returns false if the name is missing (nothing is saved), true if the contact was saved.

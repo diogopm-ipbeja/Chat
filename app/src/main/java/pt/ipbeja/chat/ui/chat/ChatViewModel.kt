@@ -26,12 +26,14 @@ import kotlin.random.Random
 class ChatViewModel(application: Application, savedStateHandle: SavedStateHandle) :
     AndroidViewModel(application) {
 
-    private val contactId = ChatFragmentArgs.fromSavedStateHandle(savedStateHandle).contactId
+    private val args = ChatFragmentArgs.fromSavedStateHandle(savedStateHandle)
+    private val contactId = args.contactId
 
     private val database = ChatDatabase.getInstance(application)
+    private val contactDao = database.contactDao()
     private val messageDao = database.messageDao()
 
-    val contact: Contact = database.contactDao().getById(contactId)
+    val contact: Contact = contactDao.getById(contactId)
 
     // MutableList inside, read-only List outside: only the ViewModel adds messages.
     // PT: MutableList cá dentro, List só de leitura lá fora: só o ViewModel adiciona mensagens.

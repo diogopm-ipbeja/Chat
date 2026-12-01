@@ -14,7 +14,8 @@ import pt.ipbeja.chat.data.entities.Contact
  */
 class ChatListViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val contactDao = ChatDatabase.getInstance(application).contactDao()
+    private val database = ChatDatabase.getInstance(application)
+    private val contactDao = database.contactDao()
 
     /**
      * Reads the contacts from the database every time it's called.
